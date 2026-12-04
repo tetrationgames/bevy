@@ -359,7 +359,7 @@ impl Rot2 {
 
     /// Returns `true` if the rotation is near [`Rot2::IDENTITY`].
     #[inline]
-    pub fn is_near_identity(self) -> bool {
+    pub const fn is_near_identity(self) -> bool {
         // Same as `Quat::is_near_identity`, but using sine and cosine
         let threshold_angle_sin = 0.000_049_692_047; // let threshold_angle = 0.002_847_144_6;
         self.cos > 0.0 && ops::abs(self.sin) < threshold_angle_sin

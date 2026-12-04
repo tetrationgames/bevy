@@ -339,7 +339,7 @@ impl Rect {
     /// assert!(r.max.abs_diff_eq(Vec2::new(3., 1.), 1e-5));
     /// ```
     #[inline]
-    pub fn intersect(&self, other: Self) -> Self {
+    pub const fn intersect(&self, other: Self) -> Self {
         let min_x = self.min.x.max(other.min.x);
         let min_y = self.min.y.max(other.min.y);
         let max_x = self.max.x.min(other.max.x);

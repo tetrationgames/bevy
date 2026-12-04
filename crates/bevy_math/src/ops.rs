@@ -449,6 +449,10 @@ mod libm_ops {
 }
 
 #[cfg(all(any(feature = "libm", feature = "nostd-libm"), not(feature = "std")))]
+#[expect(
+    clippy::disallowed_methods,
+    reason = "Many of the disallowed methods are disallowed to force code to use the feature-conditional re-exports from this module, but this module itself is exempt from that rule."
+)]
 mod libm_ops_for_no_std {
     //! Provides standardized names for [`f32`] operations which may not be
     //! supported on `no_std` platforms.
@@ -474,8 +478,8 @@ mod libm_ops_for_no_std {
     ///
     /// Precision is specified when the `libm` feature is enabled.
     #[inline]
-    pub fn abs(x: f32) -> f32 {
-        libm::fabsf(x)
+    pub const fn abs(x: f32) -> f32 {
+        f32::abs(x)
     }
 
     /// Returns the square root of a number.
@@ -490,8 +494,8 @@ mod libm_ops_for_no_std {
     ///
     /// Precision is specified when the `libm` feature is enabled.
     #[inline]
-    pub fn copysign(x: f32, y: f32) -> f32 {
-        libm::copysignf(x, y)
+    pub const fn copysign(x: f32, y: f32) -> f32 {
+        f32::copysign(x, y)
     }
 
     /// Returns the nearest integer to `x`. If a value is half-way between two integers, round away from `0.0`.
