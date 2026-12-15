@@ -583,6 +583,12 @@ pub fn prepare_sprite_image_bind_groups(
     // Clear the sprite instances
     sprite_meta.sprite_instance_buffer.clear();
 
+    // The phases also hold every other 2D item (e.g. `Mesh2d`); with no sprites there is nothing
+    // to batch, so skip walking them.
+    if extracted_sprites.sprites.is_empty() {
+        return;
+    }
+
     // Index buffer indices
     let mut index = 0;
 
